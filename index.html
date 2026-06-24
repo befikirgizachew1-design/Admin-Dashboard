@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <!-- Google Font: loaded now, styled in a later step -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Material Design Icons (Pictogrammers) — bell-ring-outline & sidebar icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css"
+    />
+
+    <!-- Our stylesheet — CSS Grid layout comes in Step 2 -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!--
+      .dashboard — outer wrapper for the entire page layout.
+      We will turn this into our top-level CSS Grid container in Step 2.
+    -->
+    <div class="dashboard">
+      <!--
+        <aside> — semantic element for content that is tangentially related
+        to the main content. A sidebar navigation panel is a perfect use case.
+      -->
+      <aside class="sidebar">
+        <!-- Brand / logo area at the top of the sidebar -->
+        <div class="sidebar__brand">
+          <img
+            class="sidebar__logo"
+            src="assets/images/download.png"
+            alt="Dashboard logo"
+          />
+          <h1 class="sidebar__title">Dashboard</h1>
+        </div>
+
+        <!--
+          <nav> — semantic element that wraps a set of navigation links.
+          Screen readers and search engines understand this as site navigation.
+        -->
+        <nav class="sidebar__nav" aria-label="Main navigation">
+          <ul class="sidebar__nav-list">
+            <li class="sidebar__nav-item">
+              <a class="sidebar__nav-link sidebar__nav-link--active" href="#">
+                <span class="mdi mdi-home" aria-hidden="true"></span>
+                Home
+              </a>
+            </li>
+            <li class="sidebar__nav-item">
+              <a class="sidebar__nav-link" href="#">
+                <span class="mdi mdi-account" aria-hidden="true"></span>
+                Profile
+              </a>
+            </li>
+            <li class="sidebar__nav-item">
+              <a class="sidebar__nav-link" href="#">
+                <span class="mdi mdi-message-text" aria-hidden="true"></span>
+                Messages
+              </a>
+            </li>
+            <li class="sidebar__nav-item">
+              <a class="sidebar__nav-link" href="#">
+                <span class="mdi mdi-history" aria-hidden="true"></span>
+                History
+              </a>
+            </li>
+            <li class="sidebar__nav-item">
+              <a class="sidebar__nav-link" href="#">
+                <span class="mdi mdi-clipboard-check" aria-hidden="true"></span>
+                Tasks
+              </a>
+            </li>
+            <li class="sidebar__nav-item">
+              <a class="sidebar__nav-link" href="#">
+                <span class="mdi mdi-account-group" aria-hidden="true"></span>
+                Communities
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Secondary links pinned toward the bottom of the sidebar -->
+        <div class="sidebar__footer">
+          <ul class="sidebar__footer-list">
+            <li class="sidebar__footer-item">
+              <a class="sidebar__footer-link" href="#">
+                <span class="mdi mdi-cog" aria-hidden="true"></span>
+                Settings
+              </a>
+            </li>
+            <li class="sidebar__footer-item">
+              <a class="sidebar__footer-link" href="#">
+                <span class="mdi mdi-help-circle" aria-hidden="true"></span>
+                Support
+              </a>
+            </li>
+            <li class="sidebar__footer-item">
+              <a class="sidebar__footer-link" href="#">
+                <span class="mdi mdi-shield-check" aria-hidden="true"></span>
+                Privacy
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <!--
+        .dashboard__main — groups the header and main content together.
+        The top-level grid will place the sidebar beside this column.
+      -->
+      <div class="dashboard__main">
+        <!--
+          <header> — introductory content for a page or section.
+          Here it holds the search bar, user info, and action buttons.
+        -->
+        <header class="header">
+          <div class="header__search">
+            <label class="header__search-label" for="search">Search</label>
+            <div class="header__search-group">
+              <button
+                class="header__bell-btn"
+                type="button"
+                aria-label="Notifications"
+              >
+                <!-- MDI bell-ring-outline: https://pictogrammers.com/library/mdi/icon/bell-ring-outline/ -->
+                <span class="mdi mdi-bell-ring-outline" aria-hidden="true"></span>
+              </button>
+              <input
+                class="header__search-input"
+                type="search"
+                id="search"
+                name="search"
+                placeholder="Search..."
+              />
+            </div>
+          </div>
+
+          <div class="header__actions">
+            <div class="header__profile">
+              <img
+                class="header__avatar"
+                src="https://randomuser.me/api/portraits/women/79.jpg"
+                alt="Profile photo of Befikir Gizachew"
+              />
+              <div class="header__profile-text">
+                <span class="header__username">Befikir Gizachew</span>
+                <span class="header__handle">@befikir</span>
+              </div>
+            </div>
+
+            <button class="header__action-btn" type="button">New</button>
+            <button class="header__action-btn" type="button">Upload</button>
+            <button class="header__action-btn" type="button">Share</button>
+          </div>
+        </header>
+
+        <!--
+          <main> — the primary, unique content of the page.
+          There should be only one <main> per page.
+        -->
+        <main class="main-content">
+          <!--
+            <section> — thematic grouping of content with a heading.
+            Each major dashboard area gets its own section.
+          -->
+          <section class="projects" aria-labelledby="projects-heading">
+            <h2 class="projects__heading" id="projects-heading">Your Projects</h2>
+
+            <div class="projects__grid">
+              <!--
+                <article> — self-contained, independently distributable content.
+                Each project card is a good candidate for <article>.
+              -->
+              <article class="project-card">
+                <h3 class="project-card__title">Super Cool Project</h3>
+                <p class="project-card__description">
+                  Nullam condimentum ipsum ut lectus rutrum, ac rutrum quam
+                  viverra. Cras eu elit vitae eros pharetra interdum.
+                </p>
+              </article>
+
+              <article class="project-card">
+                <h3 class="project-card__title">Super Cool Project</h3>
+                <p class="project-card__description">
+                  Vestibulum consequat convallis pharetra. Duis et libero
+                  ultrices, suscipit ante sit amet, mattis augue.
+                </p>
+              </article>
+
+              <article class="project-card">
+                <h3 class="project-card__title">Super Cool Project</h3>
+                <p class="project-card__description">
+                  Maecenas ut ultrices lectus. Interdum et malesuada fames ac
+                  ante ipsum primis in faucibus.
+                </p>
+              </article>
+
+              <article class="project-card">
+                <h3 class="project-card__title">Super Cool Project</h3>
+                <p class="project-card__description">
+                  Sed tempus enim leo, a condimentum justo dignissim quis.
+                  Proin id eleifend eros.
+                </p>
+              </article>
+
+              <article class="project-card">
+                <h3 class="project-card__title">Super Cool Project</h3>
+                <p class="project-card__description">
+                  Quisque eget tortor lobortis, facilisis metus eu, pharetra
+                  turpis. Nam vel neque accumsan.
+                </p>
+              </article>
+
+              <article class="project-card">
+                <h3 class="project-card__title">Super Cool Project</h3>
+                <p class="project-card__description">
+                  Praesent tincidunt dolor et tortor feugiat, rutrum metus
+                  finibus. Nulla nibh ipsum, blandit ut vulputate at.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="announcements" aria-labelledby="announcements-heading">
+            <h2 class="announcements__heading" id="announcements-heading">
+              Announcements
+            </h2>
+
+            <ul class="announcements__list">
+              <li class="announcements__item">
+                <article class="announcement">
+                  <h3 class="announcement__title">Site Maintenance</h3>
+                  <p class="announcement__text">
+                    Vestibulum condimentum orci quis lorem volutpat, ac condimentum
+                    velit cursus. Nam ut semper lectus.
+                  </p>
+                </article>
+              </li>
+              <li class="announcements__item">
+                <article class="announcement">
+                  <h3 class="announcement__title">Community Share Day</h3>
+                  <p class="announcement__text">
+                    Nam vel iaculis mauris, sed ullamcorper ipsum. Duis dapibus
+                    elit vel felis iaculis, in iaculis enim congue.
+                  </p>
+                </article>
+              </li>
+              <li class="announcements__item">
+                <article class="announcement">
+                  <h3 class="announcement__title">New Premium Features</h3>
+                  <p class="announcement__text">
+                    Phasellus nibh eros, auctor eu sapien eget, porttitor luctus
+                    turpis. Donec fermentum tincidunt odio.
+                  </p>
+                </article>
+              </li>
+              <li class="announcements__item">
+                <article class="announcement">
+                  <h3 class="announcement__title">Update Privacy Policy</h3>
+                  <p class="announcement__text">
+                    Sed vehicula libero vitae nunc tincidunt congue sed ut dui.
+                    Integer laoreet enim nisi, sit amet blandit elit volutpat ac.
+                  </p>
+                </article>
+              </li>
+            </ul>
+          </section>
+
+          <section class="trending" aria-labelledby="trending-heading">
+            <h2 class="trending__heading" id="trending-heading">Trending</h2>
+
+            <ul class="trending__list">
+              <li class="trending__item">
+                <article class="trending-user">
+                  <img
+                    class="trending-user__avatar"
+                    src="https://randomuser.me/api/portraits/women/44.jpg"
+                    alt="Profile photo of Bitanya"
+                  />
+                  <div class="trending-user__info">
+                    <p class="trending-user__handle">@bitanya</p>
+                    <h3 class="trending-user__name">Bitanya</h3>
+                  </div>
+                </article>
+              </li>
+              <li class="trending__item">
+                <article class="trending-user">
+                  <img
+                    class="trending-user__avatar"
+                    src="https://randomuser.me/api/portraits/women/65.jpg"
+                    alt="Profile photo of Aster"
+                  />
+                  <div class="trending-user__info">
+                    <p class="trending-user__handle">@aster</p>
+                    <h3 class="trending-user__name">Aster</h3>
+                  </div>
+                </article>
+              </li>
+              <li class="trending__item">
+                <article class="trending-user">
+                  <img
+                    class="trending-user__avatar"
+                    src="https://randomuser.me/api/portraits/women/68.jpg"
+                    alt="Profile photo of Bamilak"
+                  />
+                  <div class="trending-user__info">
+                    <p class="trending-user__handle">@bamilak</p>
+                    <h3 class="trending-user__name">Bamilak</h3>
+                  </div>
+                </article>
+              </li>
+              <li class="trending__item">
+                <article class="trending-user">
+                  <img
+                    class="trending-user__avatar"
+                    src="https://randomuser.me/api/portraits/women/32.jpg"
+                    alt="Profile photo of Filagot"
+                  />
+                  <div class="trending-user__info">
+                    <p class="trending-user__handle">@filagot</p>
+                    <h3 class="trending-user__name">Filagot</h3>
+                  </div>
+                </article>
+              </li>
+              <li class="trending__item">
+                <article class="trending-user">
+                  <img
+                    class="trending-user__avatar"
+                    src="https://randomuser.me/api/portraits/women/21.jpg"
+                    alt="Profile photo of Composer"
+                  />
+                  <div class="trending-user__info">
+                    <p class="trending-user__handle">@bite</p>
+                    <h3 class="trending-user__name">Bezawork</h3>
+                  </div>
+                </article>
+              </li>
+            </ul>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

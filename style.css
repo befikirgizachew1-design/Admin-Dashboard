@@ -1,0 +1,417 @@
+/* ========== Color palette — warm light brown theme ========== */
+:root {
+  --brown-900: #4a3728;
+  --brown-800: #6b4f3a;
+  --brown-700: #8b6914;
+  --brown-600: #a67c52;
+  --brown-500: #b8956a;
+  --brown-400: #c9a87c;
+  --brown-300: #dcc9a8;
+  --brown-200: #ede0d4;
+  --brown-100: #f5ebe0;
+  --brown-50: #faf6f1;
+  --text-dark: #3d2c1e;
+  --text-muted: #7a6555;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(74, 55, 40, 0.1);
+  --shadow-md: 0 4px 14px rgba(74, 55, 40, 0.12);
+  --shadow-lg: 0 8px 24px rgba(74, 55, 40, 0.14);
+}
+
+/* ========== Base reset ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: var(--brown-100);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ========== LEVEL 1: Top-level dashboard grid ========== */
+.dashboard {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+.dashboard__main {
+  grid-column: 2;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* ========== LEVEL 2: Sidebar nested grid ========== */
+.sidebar {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(180deg, var(--brown-500) 0%, var(--brown-600) 100%);
+  color: var(--white);
+  box-shadow: 2px 0 12px rgba(74, 55, 40, 0.15);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar__logo {
+  width: 40px;
+  height: 40px;
+}
+
+.sidebar__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sidebar__nav-list,
+.sidebar__footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar__nav-link,
+.sidebar__footer-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sidebar__nav-link .mdi,
+.sidebar__footer-link .mdi {
+  font-size: 1.25rem;
+}
+
+.sidebar__nav-link:hover,
+.sidebar__footer-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(4px);
+}
+
+.sidebar__nav-link--active {
+  background-color: var(--brown-800);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ========== LEVEL 2: Header nested grid ========== */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 88px;
+  padding: 1.25rem 2rem;
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  border-bottom: 3px solid var(--brown-200);
+}
+
+.header__search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.header__search-group {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 520px;
+}
+
+.header__bell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--brown-100);
+  color: var(--brown-700);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.header__bell-btn .mdi {
+  font-size: 1.5rem;
+}
+
+.header__bell-btn:hover {
+  background-color: var(--brown-500);
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+.header__search-input {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--brown-200);
+  border-radius: 999px;
+  background-color: var(--brown-50);
+  color: var(--text-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header__search-input:focus {
+  outline: none;
+  border-color: var(--brown-500);
+  box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.25);
+}
+
+.header__actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header__profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 1rem;
+  border-right: 2px solid var(--brown-200);
+}
+
+.header__profile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.header__username {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text-dark);
+}
+
+.header__handle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--brown-600);
+}
+
+.header__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--brown-300);
+}
+
+.header__action-btn {
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--brown-600);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.header__action-btn:hover {
+  background-color: var(--brown-800);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.header__action-btn:active {
+  transform: translateY(0);
+}
+
+/* ========== LEVEL 2: Main content grid ========== */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto auto 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem 2rem;
+  background: linear-gradient(135deg, var(--brown-50) 0%, var(--brown-100) 50%, var(--brown-200) 100%);
+}
+
+.projects {
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+
+.announcements {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.trending {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* ========== Section headings ========== */
+.projects__heading,
+.announcements__heading,
+.trending__heading {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brown-900);
+  border-bottom: 3px solid var(--brown-400);
+}
+
+/* ========== LEVEL 3: Project cards nested grid ========== */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.project-card {
+  padding: 3.5rem;
+  border-radius: 14px;
+  background-color: var(--white);
+  border-left: 5px solid var(--brown-500);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-left-color: var(--brown-700);
+}
+
+.project-card__title {
+  margin-bottom: 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--brown-800);
+}
+
+.project-card__description {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ========== Announcements panel ========== */
+.announcements {
+  padding: 1.5rem;
+  border-radius: 14px;
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.announcements__item + .announcements__item {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--brown-200);
+}
+
+.announcement__title {
+  margin-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--brown-700);
+}
+
+.announcement__text {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ========== Trending panel ========== */
+.trending {
+  padding: 1.5rem;
+  border-radius: 14px;
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.trending__item + .trending__item {
+  margin-top: 0.75rem;
+}
+
+.trending-user {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.trending-user:hover {
+  background-color: var(--brown-50);
+  transform: translateX(4px);
+}
+
+.trending-user__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--brown-300);
+}
+
+.trending-user__handle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--brown-600);
+}
+
+.trending-user__name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
